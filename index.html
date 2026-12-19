@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TILIT</title>
+  <link rel="icon" href="logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#02063a">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login">
+    <img src="logo.png" alt="TILIT logo">
+    <h1><span>TILIT</span></h1>
+    <p>My 2027 Resolution Tracker<br>Touch fingerprint sensor to login</p>
+
+    <div id="authGate" class="authBox">
+      <input id="authEmail" type="email" placeholder="Email for Firebase sync" autocomplete="email">
+      <input id="authPass" type="password" placeholder="Password" autocomplete="current-password">
+      <div class="authActions">
+        <button type="button" id="signInBtn">Sign In</button>
+        <button type="button" id="signUpBtn">Create Account</button>
+      </div>
+      <small id="authHint">Sign in once to link your biometric lock &amp; cloud backup.</small>
+    </div>
+
+    <div class="finger-wrap" id="btn">
+      <div class="ring" id="ring"></div>
+      <div class="finger" id="finger">🫆</div>
+      <div class="line" id="line"></div>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div id="status">Sign in, then scan your sensor</div>
+  </div>
+
+  <!-- HOME -->
+  <div id="home">
+    <header>
+      <img src="logo.png" alt="TILIT logo">
+      <div>
+        <h2><span style="color:#3dff73">TILIT</span></h2>
+        <small id="date"></small>
+      </div>
+    </header>
+
+    <div id="welcome">
+      <img src="logo.png" alt="Welcome logo">
+      <h2 style="margin-top:10px">Welcome back, Champion 💚</h2>
+      <p style="color:#eaffef">This is your house. Your app. Your year.<br>TILIT is waiting for you to complete it today.</p>
+      <div class="motto">RESISTANCE - DELIGHT - PEACE</div>
+      <div class="theme">
+        <small style="color:#3dff73;font-weight:bold">THEME OF THE YEAR</small><br>
+        <b style="font-size:19px">2027, TAKEM PROMISE<br>DELIGHT EKONJA</b><br>
+        <span style="color:#ffe45e;font-weight:bold">Year for DOMINION 👑</span>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <small><b>WORK. WHOLENESS. PEACE.</b></small>
+        <h2>TILIT, Champion 💪</h2>
+        <small id="scoreText">Start today strong</small>
+      </div>
+      <div class="ringbox">
+        <b id="pct">0%</b>
+        <small>Today</small>
+      </div>
+    </div>
+
+    <div class="today" id="todayCard"></div>
+
+    <div class="grid">
+      <div class="stat">
+        <span>🔥</span>
+        <b id="dayOfYear">Day --</b>
+        <small id="dayLeft">Day of the year</small>
+      </div>
+      <div class="stat">
+        <span>♾️</span>
+        <b>2027</b>
+        <small>Resolution year</small>
+      </div>
+      <div class="stat clickable" onclick="showBible()">
+        <span>📖</span>
+        <b>Bible x2 ›</b>
+        <small>Tap to open Bible<br>6 months plan</small>
+      </div>
+      <div class="stat">
+        <span>🎹</span>
+        <b>Piano Goal</b>
+        <small>Compose my songs</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU / GOALS -->
+  <div id="menuPage">
+    <button class="back" type="button" onclick="showHome()"><span class="arrow">‹</span> Back to Home</button>
+    <h2 style="margin-bottom:14px">📋 MENU <span style="color:#3dff73">OF TILIT</span></h2>
+
+    <div class="card"><h3>🙏 SPIRITUAL</h3><div id="spiritual"></div></div>
+    <div class="card"><h3>📚 STUDY &amp; DISCIPLINE</h3><div id="study"></div></div>
+    <div class="card"><h3>💰 FINANCIAL</h3><div id="money"></div></div>
+    <div class="card"><h3>🏆 WEEKLY / MONTHLY / 2027</h3><div id="goals"></div></div>
+  </div>
+
+  <!-- BIBLE -->
+  <div id="biblePage">
+    <button class="back" type="button" onclick="showHome()"><span class="arrow">‹</span> Back to Home</button>
+    <h2>📖 HOLY <span style="color:#3dff73">BIBLE</span></h2>
+    <p style="margin:8px 0">Tap a Book, then a Chapter. Internet ON for verses.</p>
+    <div id="bibleContent"></div>
+  </div>
+
+  <!-- MENTROL AI -->
+  <div id="mentorPage">
+    <button class="back" type="button" onclick="showHome()"><span class="arrow">‹</span> Back to Home</button>
+    <div class="mentorHead">
+      <div class="mentorAvatar">🧠</div>
+      <div>
+        <h2>MENTROL AI</h2>
+        <div class="online">● Online - Real AI Mentor</div>
+        <small>RESISTANCE - DELIGHT - PEACE</small>
+      </div>
+    </div>
+
+    <div class="roleSwitch">
+      <button type="button" data-role-btn="mentor" class="active" onclick="setMentrolRole('mentor')">🧭 Mentor Mode</button>
+      <button type="button" data-role-btn="mentee" onclick="setMentrolRole('mentee')">🎓 Mentee Mode</button>
+    </div>
+
+    <div class="quick">
+      <button type="button" onclick="quickSend('I am tired')">😩 I am tired</button>
+      <button type="button" onclick="quickSend('Motivate me')">🔥 Motivate me</button>
+      <button type="button" onclick="quickSend('Pray for me')">🙏 Prayer</button>
+      <button type="button" onclick="quickSend('Give me a study plan')">📚 Study</button>
+      <button type="button" onclick="quickSend('Teach me forex from scratch')">💰 Forex</button>
+      <button type="button" onclick="quickSend('I failed today')">😔 I failed</button>
+    </div>
+
+    <div id="chatBox"></div>
+
+    <div class="chatInput" id="chatInputBar" style="display:none">
+      <input id="chatText" placeholder="Message MENTROL AI..." onkeydown="if(event.key==='Enter')sendMsg()">
+      <button type="button" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="profilePage">
+    <button class="back" type="button" onclick="showHome()"><span class="arrow">‹</span> Back to Home</button>
+    <div class="card">
+      <h3>👤 CHAMPION PROFILE</h3>
+      <p style="margin:6px 0 12px"><b>Takem Promise Delight Ekonja</b><br><small id="profileUid">Not signed in</small></p>
+      <div class="motto" style="margin:10px 0">RESISTANCE - DELIGHT - PEACE</div>
+      <button type="button" class="back" style="font-size:16px" onclick="lockApp()">🔒 Lock &amp; Require Sensor</button>
+      <button type="button" class="back" style="font-size:16px;background:#ffe45e" onclick="signOutUser()">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav id="bottomNav">
+    <a class="active" onclick="showHome()">🏠<br>Home</a>
+    <a onclick="showHome()">📅<br>Today</a>
+    <a onclick="showMenu()">🏆<br>Goals</a>
+    <a onclick="showProfile()">👤<br>Profile</a>
+  </nav>
+
+  <div id="pressMsg"></div>
+  <div id="blof">
+    <div id="blofName">BLOF</div>
+    <div id="clockTime">00:00</div>
+    <div id="clockSec">00</div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
