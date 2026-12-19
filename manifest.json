@@ -1,0 +1,12 @@
+{
+  "name": "TILIT",
+  "short_name": "TILIT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#02063a",
+  "theme_color": "#02063a",
+  "icons": [
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
